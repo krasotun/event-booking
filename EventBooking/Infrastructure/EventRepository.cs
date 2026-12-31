@@ -5,14 +5,16 @@ namespace EventBooking.Infrastructure;
 
 public class EventRepository : IEventRepository
 {
-    private readonly Dictionary<Guid, Event> events = [];
+    private readonly Dictionary<Guid, Event> _events = [];
 
-    public Event Create(string title, string description, DateTime startAt, DateTime endAt)
+    public Event Add(string title, string description, DateTime startAt, DateTime endAt)
     {
         var newEvent = new Event(title, startAt, endAt, description);
 
-        events.Add(newEvent.Id, newEvent);
+        _events.Add(newEvent.Id, newEvent);
 
         return newEvent;
     }
+
+    public Event? GetById(Guid id) => _events.GetValueOrDefault(id);
 }

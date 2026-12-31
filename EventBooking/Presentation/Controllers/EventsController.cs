@@ -1,0 +1,41 @@
+using EventBooking.Application.Interfaces;
+using EventBooking.Presentation.DTOs;
+using Microsoft.AspNetCore.Mvc;
+
+namespace EventBooking.Presentation.Controllers;
+
+[ApiController]
+[Route("events")]
+public class EventsController(IEventService eventService) : ControllerBase
+{
+    [HttpGet]
+    [Route("{id:guid}")]
+    public ActionResult<EventResponseDto> GetById(Guid id)
+    {
+        var foundEvent = eventService.GetById(id);
+
+        if (foundEvent is null)
+        {
+            return NotFound("Событие не найдено");
+        }
+
+        var response = EventResponseDto.From(foundEvent);
+
+        return Ok(response);
+    }
+
+    [HttpPost]
+    public ActionResult<EventResponseDto> Create(EventRequestDto request)
+    {
+        var newEvent = eventService.Create(
+            request.Title,
+            request.Description,
+            request.StartAt,
+            request.EndAt
+        );
+
+        var response = EventResponseDto.From(newEvent);
+
+        return CreatedAtAction(nameof(GetById), new { id = newEvent.Id }, response);
+    }
+}

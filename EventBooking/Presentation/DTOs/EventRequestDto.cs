@@ -2,11 +2,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EventBooking.Presentation.DTOs;
 
-public record EventResponse
+public record EventRequestDto
 {
-    public Guid Id { get; init; }
+    [Required]
     public string Title { get; init; }
     public string? Description { get; init; }
+
+    [Required]
     public DateTime StartAt { get; init; }
+
+    [Required]
     public DateTime EndAt { get; init; }
 };

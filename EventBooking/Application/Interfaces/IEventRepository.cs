@@ -4,5 +4,6 @@ namespace EventBooking.Application.Interfaces;
 
 public interface IEventRepository
 {
-    Event Create(string title, string description, DateTime startAt, DateTime endAt);
+    Event Add(string title, string description, DateTime startAt, DateTime endAt);
+    Event? GetById(Guid id);
 }
