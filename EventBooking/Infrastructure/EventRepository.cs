@@ -8,6 +8,8 @@ public class EventRepository : IEventRepository
 {
     private readonly ConcurrentDictionary<Guid, Event> _events = [];
 
+    public IReadOnlyCollection<Event> GetAll() => [.. _events.Values];
+
     public Event? GetById(Guid id) => _events.GetValueOrDefault(id);
 
     public Event Add(string title, string? description, DateTime startAt, DateTime endAt)

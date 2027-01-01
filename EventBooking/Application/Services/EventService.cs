@@ -5,6 +5,8 @@ namespace EventBooking.Application.Services;
 
 public class EventService(IEventRepository eventRepository) : IEventService
 {
+    public IReadOnlyCollection<Event> GetAll() => eventRepository.GetAll();
+
     public Event GetById(Guid id) =>
         eventRepository.GetById(id) ?? throw new KeyNotFoundException("Мероприятие не найдено.");
 

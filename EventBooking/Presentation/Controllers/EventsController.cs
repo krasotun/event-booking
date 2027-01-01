@@ -9,6 +9,10 @@ namespace EventBooking.Presentation.Controllers;
 public class EventsController(IEventService eventService) : ControllerBase
 {
     [HttpGet]
+    public ActionResult<IReadOnlyCollection<EventResponseDto>> GetAll() =>
+        eventService.GetAll().Select(EventResponseDto.From).ToArray();
+
+    [HttpGet]
     [Route("{id:guid}")]
     public ActionResult<EventResponseDto> GetById(Guid id)
     {
