@@ -1,0 +1,14 @@
+using EventBooking.Application.Interfaces;
+using EventBooking.Application.Services;
+
+namespace EventBooking.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        services.AddScoped<IEventService, EventService>();
+
+        return services;
+    }
+}
