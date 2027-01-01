@@ -12,16 +12,16 @@ public class EventsController(IEventService eventService) : ControllerBase
     [Route("{id:guid}")]
     public ActionResult<EventResponseDto> GetById(Guid id)
     {
-        var foundEvent = eventService.GetById(id);
-
-        if (foundEvent is null)
+        try
         {
-            return NotFound("Событие не найдено");
+            var foundEvent = eventService.GetById(id);
+
+            return Ok(EventResponseDto.From(foundEvent));
         }
-
-        var response = EventResponseDto.From(foundEvent);
-
-        return Ok(response);
+        catch (KeyNotFoundException exception)
+        {
+            return NotFound(exception.Message);
+        }
     }
 
     [HttpPost]
@@ -39,6 +39,33 @@ public class EventsController(IEventService eventService) : ControllerBase
             var response = EventResponseDto.From(newEvent);
 
             return CreatedAtAction(nameof(GetById), new { id = newEvent.Id }, response);
+        }
+        catch (ArgumentException exception) when (exception.ParamName == "endAt")
+        {
+            ModelState.AddModelError(nameof(request.EndAt), exception.Message);
+            return ValidationProblem(ModelState);
+        }
+    }
+
+    [HttpPut]
+    [Route("{id:guid}")]
+    public IActionResult Update(Guid id, EventRequestDto request)
+    {
+        try
+        {
+            eventService.Update(
+                id,
+                request.Title,
+                request.Description,
+                request.StartAt,
+                request.EndAt
+            );
+
+            return Ok();
+        }
+        catch (KeyNotFoundException exception)
+        {
+            return NotFound(exception.Message);
         }
         catch (ArgumentException exception) when (exception.ParamName == "endAt")
         {

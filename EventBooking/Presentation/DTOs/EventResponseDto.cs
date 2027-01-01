@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using EventBooking.Domain;
 
 namespace EventBooking.Presentation.DTOs;

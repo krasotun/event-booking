@@ -10,19 +10,29 @@ public class Event
 
     public Event(string title, DateTime startAt, DateTime endAt, string? description = null)
     {
-        if (endAt <= startAt)
-        {
-            throw new ArgumentException(
-                "Дата окончания должна быть позже даты начала.",
-                nameof(endAt)
-            );
-            ;
-        }
+        ValidateEndTime(startAt, endAt);
 
         Id = Guid.NewGuid();
         Title = title;
         Description = description;
         StartAt = startAt;
         EndAt = endAt;
+    }
+
+    public void Update(string title, string? description, DateTime startAt, DateTime endAt)
+    {
+        ValidateEndTime(startAt, endAt);
+
+        Title = title;
+        Description = description;
+        StartAt = startAt;
+        EndAt = endAt;
+    }
+
+    private static void ValidateEndTime(DateTime startAt, DateTime endAt)
+    {
+        if (endAt > startAt)
+            return;
+        throw new ArgumentException("Дата окончания должна быть позже даты начала.", nameof(endAt));
     }
 }
