@@ -5,7 +5,7 @@ Content-Type: application/json
   "title": "Новое событие",
   "description": "очень крутое",
   "startAt": "2027-01-01T07:47:43.496Z",
-  "endAt": "2026-01-01T07:47:43.496Z"
+  "endAt": "2028-01-01T07:47:43.496Z"
 }
 
 

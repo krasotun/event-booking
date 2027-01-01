@@ -73,4 +73,19 @@ public class EventsController(IEventService eventService) : ControllerBase
             return ValidationProblem(ModelState);
         }
     }
+
+    [HttpDelete]
+    [Route("{id:guid}")]
+    public IActionResult Delete(Guid id)
+    {
+        try
+        {
+            eventService.Delete(id);
+            return NoContent();
+        }
+        catch (KeyNotFoundException exception)
+        {
+            return NotFound(exception.Message);
+        }
+    }
 }

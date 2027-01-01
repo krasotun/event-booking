@@ -8,6 +8,8 @@ public class EventRepository : IEventRepository
 {
     private readonly ConcurrentDictionary<Guid, Event> _events = [];
 
+    public Event? GetById(Guid id) => _events.GetValueOrDefault(id);
+
     public Event Add(string title, string? description, DateTime startAt, DateTime endAt)
     {
         var newEvent = new Event(title, startAt, endAt, description);
@@ -22,5 +24,5 @@ public class EventRepository : IEventRepository
         return newEvent;
     }
 
-    public Event? GetById(Guid id) => _events.GetValueOrDefault(id);
+    public bool Delete(Guid id) => _events.TryRemove(id, out _);
 }
