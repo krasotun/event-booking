@@ -27,15 +27,23 @@ public class EventsController(IEventService eventService) : ControllerBase
     [HttpPost]
     public ActionResult<EventResponseDto> Create(EventRequestDto request)
     {
-        var newEvent = eventService.Create(
-            request.Title,
-            request.Description,
-            request.StartAt,
-            request.EndAt
-        );
+        try
+        {
+            var newEvent = eventService.Create(
+                request.Title,
+                request.Description,
+                request.StartAt,
+                request.EndAt
+            );
 
-        var response = EventResponseDto.From(newEvent);
+            var response = EventResponseDto.From(newEvent);
 
-        return CreatedAtAction(nameof(GetById), new { id = newEvent.Id }, response);
+            return CreatedAtAction(nameof(GetById), new { id = newEvent.Id }, response);
+        }
+        catch (ArgumentException exception) when (exception.ParamName == "endAt")
+        {
+            ModelState.AddModelError(nameof(request.EndAt), exception.Message);
+            return ValidationProblem(ModelState);
+        }
     }
 }

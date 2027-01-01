@@ -19,7 +19,7 @@ public class Event
             ;
         }
 
-        Id = Guid.Empty;
+        Id = Guid.NewGuid();
         Title = title;
         Description = description;
         StartAt = startAt;
